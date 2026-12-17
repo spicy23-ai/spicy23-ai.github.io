@@ -1109,7 +1109,7 @@ async function loadMyUploadedBooks(){
 
 function copyBookLink(bookId){
   const t=translations[currentLang];
-  const url=`https://spicylibrary.space/book.html?id=${bookId}`;
+  const url=`https://spicy23-ai.github.io/book.html?id=${bookId}`;
   navigator.clipboard.writeText(url).then(()=>{
     showToast(t.linkCopied);
   }).catch(()=>{
@@ -1260,13 +1260,13 @@ function openModal(title,content){
 }
 function closeModal(){
   document.getElementById("modal").style.display="none";
-  if(window.modalType==="login") window.location.href="https://spicylibrary.space";
+  if(window.modalType==="login") window.location.href="https://spicy23-ai.github.io";
   window.modalType=null;
 }
 
 /* ── Messages from book.html ── */
 window.addEventListener("message",async(event)=>{
-  if(event.origin!=="https://spicylibrary.space") return;
+  if(event.origin!=="https://spicy23-ai.github.io") return;
   const msg=event.data;
   if(msg.type==="BUY_BOOK"){
     window.openedBook=event.source;
@@ -1277,11 +1277,11 @@ window.addEventListener("message",async(event)=>{
           onReadyForServerCompletion:async(pid,txid)=>{
             const res=await fetch(`${BACKEND_URL}/complete-payment`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({paymentId:pid,txid})});
             const data=await res.json(); loadMyPurchases();
-            window.openedBook.postMessage({type:"PAYMENT_SUCCESS",bookId:msg.bookId},"https://spicylibrary.space");
+            window.openedBook.postMessage({type:"PAYMENT_SUCCESS",bookId:msg.bookId},"https://spicy23-ai.github.io");
             openTab("purchases"); showToast(translations[currentLang].paymentSuccessToast);
           },
-          onCancel:()=>window.openedBook.postMessage({type:"PAYMENT_CANCELLED"},"https://spicylibrary.space"),
-          onError:err=>window.openedBook.postMessage({type:"PAYMENT_FAILED",error:err.message},"https://spicylibrary.space")
+          onCancel:()=>window.openedBook.postMessage({type:"PAYMENT_CANCELLED"},"https://spicy23-ai.github.io"),
+          onError:err=>window.openedBook.postMessage({type:"PAYMENT_FAILED",error:err.message},"https://spicy23-ai.github.io")
         });
       }catch{alert(translations[currentLang].paymentFailedAlert);}
     };
@@ -1568,8 +1568,8 @@ async function addComment(bookId){
   </svg>
 </button>
 <div style="margin:20px;">
-  <button id="privacyBtn" onclick="window.open('https://spicylibrary.space/privacy_policy','_blank')">Privacy Policy</button>
-  <button id="termsBtn" onclick="window.open('https://spicylibrary.space/terms_of_service','_blank')">Terms of Service</button>
+  <button id="privacyBtn" onclick="window.open('https://spicy23-ai.github.io/privacy_policy','_blank')">Privacy Policy</button>
+  <button id="termsBtn" onclick="window.open('https://spicy23-ai.github.io/terms_of_service','_blank')">Terms of Service</button>
 </div>
 <div id="toast" class="toast hidden"></div>
 <div id="confirmModal" class="modal hidden">
